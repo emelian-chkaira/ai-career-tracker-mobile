@@ -1,209 +1,512 @@
 <h1 align="center"><img src="docs/media/title.svg" width="100%" alt="AI Career Tracker: jobs and internships, with IND recognised sponsor badges for the Netherlands, straight from the source, from employers' own career pages and optional LinkedIn, Indeed, Glassdoor and Bayt searches"></h1>
 
 <p align="center">
-  <a href="https://ai-career-tracker-gmwn.onrender.com"><img src="https://img.shields.io/badge/▶_Web_demo-0d6b63?style=for-the-badge&logo=render&logoColor=white" alt="Live web demo"></a>
-  <a href="https://emelianchkaira.netlify.app"><img src="https://img.shields.io/badge/Portfolio-1f5c9e?style=for-the-badge&logo=netlify&logoColor=white" alt="Portfolio website"></a>
+  <a href="https://github.com/emelian-chkaira/ai-career-tracker-mobile/actions/workflows/ci.yml"><img src="https://github.com/emelian-chkaira/ai-career-tracker-mobile/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
-<p align="center"><a href="https://github.com/emelian-chkaira/ai-career-tracker-mobile/actions/workflows/ci.yml"><img src="https://github.com/emelian-chkaira/ai-career-tracker-mobile/actions/workflows/ci.yml/badge.svg" alt="CI"></a></p>
-
 <p align="center">
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Flutter_3.47-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
   <img src="https://img.shields.io/badge/Dart_3-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart">
   <img src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iOS">
   <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android">
-  <img src="https://img.shields.io/badge/Firebase_Auth-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase Auth">
-  <img src="https://img.shields.io/badge/Gmail_inbox-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/🎯_real,_current_roles_only-16a34a?style=flat-square" alt="Real current roles">
-  <img src="https://img.shields.io/badge/🎓_jobs_+_internships_one_switch-ea580c?style=flat-square" alt="Jobs and internships">
-  <img src="https://img.shields.io/badge/🛂_IND_sponsor_badges-0891b2?style=flat-square" alt="NL IND sponsor badges">
-  <img src="https://img.shields.io/badge/📄_CV_tailoring_+_cover_letter-db2777?style=flat-square" alt="CV tailoring">
-  <img src="https://img.shields.io/badge/📬_AI_reads_your_mail-dc2626?style=flat-square" alt="AI inbox">
-  <img src="https://img.shields.io/badge/🔒_tokens_in_the_keychain-7c3aed?style=flat-square" alt="Keychain">
-  <img src="https://img.shields.io/badge/🌗_light_%26_dark-1f7a6d?style=flat-square" alt="Light and dark">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/flutter__bloc-Cubit-1f7a6d" alt="Cubit">
   <img src="https://img.shields.io/badge/Dio-5-3b82f6" alt="Dio">
   <img src="https://img.shields.io/badge/get__it-DI-0175C2" alt="get_it">
-  <img src="https://img.shields.io/badge/fl__chart-market_charts-16a34a" alt="fl_chart">
   <img src="https://img.shields.io/badge/secure__storage-Keychain_%C2%B7_Keystore-7c3aed" alt="Secure storage">
-  <img src="https://img.shields.io/badge/Backend-FastAPI_%2B_PostgreSQL-009688?logo=fastapi&logoColor=white" alt="Backend">
+  <img src="https://img.shields.io/badge/fl__chart-charts-16a34a" alt="fl_chart">
+  <img src="https://img.shields.io/badge/talker-logging-6b7280" alt="talker">
 </p>
 
-<p align="center">The mobile client of <b><a href="https://github.com/emelian-chkaira/ai-career-tracker">AI Career Tracker</a></b>. Same API, same plain warm design as the web app.</p>
+The Flutter app of **AI Career Tracker**: job and internship search, market charts, an application pipeline, a Gmail-based inbox and CV tools. It is a feature-first app with Cubit state management, a single Dio client with token rotation, and no code generation.
 
-<p align="center"><b><a href="#-quick-start">Quick start</a></b> · <b><a href="#-the-app-in-four-screens">Screens</a></b> · <b><a href="#-what-you-can-do">Features</a></b> · <b><a href="#-architecture">Architecture</a></b> · <b><a href="#-technology">Technology</a></b> · <b><a href="#-run-it">Run it</a></b></p>
+It talks to the AI Career Tracker REST API over HTTPS. The server lives in its [own repository](https://github.com/emelian-chkaira/ai-career-tracker); this README covers only the app. There is also a [web demo](https://ai-career-tracker-gmwn.onrender.com) and my [portfolio](https://emelianchkaira.netlify.app).
+
+<details>
+<summary><strong>📋 Table of Contents</strong></summary>
+
+1. [Features Overview](#1-features-overview)
+2. [Installation & Setup](#2-installation--setup)
+3. [Architecture](#3-architecture)
+4. [Core Features](#4-core-features)
+   - [4.1. State Management](#41-state-management)
+   - [4.2. Session and Authentication](#42-session-and-authentication)
+   - [4.3. API Client and Interceptors](#43-api-client-and-interceptors)
+   - [4.4. Error Handling and the Executer Pattern](#44-error-handling-and-the-executer-pattern)
+   - [4.5. Dependency Injection](#45-dependency-injection)
+   - [4.6. Navigation and App Shell](#46-navigation-and-app-shell)
+   - [4.7. Storage, Theme and Shared Widgets](#47-storage-theme-and-shared-widgets)
+   - [4.8. Long-Running and File Flows](#48-long-running-and-file-flows)
+   - [4.9. Logging](#49-logging)
+5. [Development Tools](#5-development-tools)
+6. [Best Practices](#6-best-practices)
+7. [Known Limits](#7-known-limits)
+8. [Contributing](#8-contributing)
+
+</details>
 
 ---
 
-## 🏆 What's behind the app
-
-<table align="center">
-<tr>
-<td align="center" width="25%"><h1>6,583</h1><b>employers</b><br><sub>watched on their own career pages</sub></td>
-<td align="center" width="25%"><h1>11,086</h1><b>open roles</b><br><sub>one card each, no reposts</sub></td>
-<td align="center" width="25%"><h1>13,089</h1><b>visa sponsors</b><br><sub>matched to the NL IND register</sub></td>
-<td align="center" width="25%"><h1>11</h1><b>AI providers</b><br><sub>Ollama, Claude, OpenAI, Groq…</sub></td>
-</tr>
-</table>
-
-<sub>Live numbers from the shared backend's development database at the time of writing. The app shows them; the <a href="https://github.com/emelian-chkaira/ai-career-tracker">web repo</a> produces them.</sub>
-
-## 🖼️ The app in four screens
+## 1. Features Overview
 
 <table>
 <tr>
-<td align="center" width="25%"><img src="docs/screenshots/jobs-light.png" alt="Jobs, light"><br><b>🔎 Jobs</b><br><sub>Search, quick chips and a filters sheet. Sponsor and language badges on every card.</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/jobs-dark.png" alt="Jobs, dark"><br><b>🌙 Dark mode</b><br><sub>Follows the system, or toggle from the header. Same warm design as the web.</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/internships.png" alt="Internships"><br><b>🎓 Internships</b><br><sub>One switch at the top of the first tab, no extra tab needed.</sub></td>
-<td align="center" width="25%"><img src="docs/screenshots/market.png" alt="Market"><br><b>📊 Market</b><br><sub>Live stats: postings per day, top cities and companies, skill demand.</sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/jobs-light.png" alt="Jobs, light"><br><sub><b>Jobs</b></sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/jobs-dark.png" alt="Jobs, dark"><br><sub><b>Dark mode</b></sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/internships.png" alt="Internships"><br><sub><b>Internships</b></sub></td>
+<td align="center" width="25%"><img src="docs/screenshots/market.png" alt="Market"><br><sub><b>Market</b></sub></td>
 </tr>
 </table>
 
-<sub>Screenshots come from the iOS Simulator against the author's development data. Pipeline, Inbox and CV tools need a signed-in account, so they are not shown here.</sub>
+### 📱 App Features
 
-## ⚡ Quick start
+| Feature | Folder | What it does | Account needed |
+|---|---|---|---|
+| **Jobs / Internships** | `jobs` | Search (hybrid, keyword or semantic), filters, infinite scroll, job detail | Only to track a job |
+| **Companies** | `companies` | Searchable, paginated list of hiring companies | No |
+| **Market** | `dashboard` | KPI tiles and charts with `fl_chart` | No |
+| **Pipeline** | `pipeline` | Tracked jobs, change stage, swipe to remove | Yes |
+| **Inbox** | `inbox` | Connect Gmail, sync, accept or dismiss found events | Yes |
+| **Alerts** | `alerts` | Saved searches, alert frequency, notifications | Yes |
+| **CV tools** | `cv` | Import, tailor to a job, cover letter, LaTeX and PDF | No |
+| **Account** | `auth`, `profile` | Sign in and up, Google, password reset, e-mail check, profile | |
 
-The backend has a one-click installer that also loads ready-made data (companies, open listings, the NL IND sponsor register):
+### 🛠 Technical Features
 
+- **Cubit** state management with one shared `FeatureState` shape
+- **Dio** client with bearer token, single-flight refresh and error mapping interceptors
+- **Executer** wrapper, so cubits only ever see one exception type
+- **get_it** dependency injection
+- **Keychain / Keystore** token storage
+- **Light, dark and system** themes, remembered on the device
+- **Build-time configuration** with `--dart-define`
+
+---
+
+## 2. Installation & Setup
+
+You need Flutter (checked with **3.47.2**, Dart 3.13) and a running AI Career Tracker API.
+
+### Step 1: Clone the repository
+```bash
+git clone https://github.com/emelian-chkaira/ai-career-tracker-mobile.git
+cd ai-career-tracker-mobile
+```
+
+### Step 2: Install dependencies
+```bash
+flutter pub get
+```
+
+No code generation step: models and DI are written by hand.
+
+### Step 3: Start an API
 ```bash
 git clone https://github.com/emelian-chkaira/ai-career-tracker.git
-cd ai-career-tracker && ./setup.sh          # API on http://localhost:8787
+cd ai-career-tracker && ./setup.sh
 ```
 
-Then, in this repo:
+This serves the API on `http://localhost:8787`.
 
+### Step 4: Run the app
 ```bash
-flutter pub get
-flutter run --dart-define=API_URL=http://localhost:8787
-```
-
-## 💚 Why you'll like it
-
-| | |
-|---|---|
-| 🎯 **Only real, current roles** | Every listing comes from the employer's own careers page (or a job board you opted into), folded to one card per role, so there is nothing to wade through. |
-| 🛂 **Built for people moving to the Netherlands** | NL IND-sponsor badges, "English OK / Dutch required", salary checks. |
-| 🗂 **One place for the whole search** | Jobs and internships behind a single switch; pipeline and Gmail inbox together under **My search**, alerts one tap away. |
-| 📬 **Your inbox, sorted** | Interview invites, tests, offers and rejections found in Gmail (read-only) and linked to your pipeline. |
-| 🔒 **Private by design** | Self-hosted backend, tokens in the system keychain, no tracking. |
-| 🌗 **Calm and readable** | A flat, warm design with serif headings, light and dark. |
-
-## 🚀 What you can do
-
-| | |
-|---|---|
-| 🔎 **Search** | One search box with the same engine as the web (keyword, meaning, or both together), quick-chips and a filters sheet: sort, posted date, remote-friendly, NL IND sponsors only. |
-| 🎓 **Jobs / Internships** | A switch at the top of the first tab. |
-| 🛂 **Sponsor and language badges** | NL IND-sponsor status per employer; "Dutch required" / "English ok" per posting. |
-| 📊 **Market** | KPI tiles, postings per day, top cities and companies, contract types, skill demand (`fl_chart`). |
-| 🗂 **My search** | Two tabs: **Pipeline** (saved → applied → interview → offer, with notes) and **Inbox**. The bell in the header opens your saved searches and alerts. |
-| 📬 **Inbox** | The events found in your Gmail (applications, interviews, tests, offers, rejections): accept or dismiss them, and start a sync. Connecting Gmail and choosing the AI model that reads your mail are done once on the web. |
-| 📄 **CV tools** | Import your CV, tailor it to a job, export and share the LaTeX/PDF, draft a cover letter. The server's **fact guard** rejects any new number, employer or skill your CV does not already contain. |
-| 👤 **Accounts** | Sign in / sign up, **Continue with Google**, forgot password, e-mail verification. Tokens live in Keychain / Keystore. |
-| 🌗 **Light and dark** | Follows the system, or toggle from the header. |
-
-## 🏗️ Architecture
-
-**System design:** the feature-first Cubit layers inside the app, and the backend they talk to.
-
-<p align="center"><img src="docs/media/app-architecture.png" width="100%" alt="Mobile system design: View, Cubit, Repo, Executer, ApiClient and secure storage inside the Flutter app, talking over HTTPS and JWT to FastAPI, PostgreSQL, Firebase Auth, the AI layer, Gmail and the crawler"></p>
-
-**How it works:** signing in and staying signed in, finding and saving a job, tailoring your CV, and the inbox moving your pipeline.
-
-<p align="center"><img src="docs/media/app-how-it-works.png" width="100%" alt="How the mobile app works: sign-in and token rotation, search to pipeline, CV tools with the fact guard, inbox to pipeline"></p>
-
-**Under the hood:** the technical view. One request through the Dio interceptor chain, single-flight token rotation, status-to-error mapping, the `FeatureState` machine and the REST surface the app uses.
-
-<p align="center"><img src="docs/media/app-technical.png" width="100%" alt="Under the hood: Dio interceptor chain, token rotation sequence, HTTP status to ErrorType table, FeatureState machine and REST endpoints"></p>
-
-<sub>Vector versions: <a href="docs/media/app-architecture.svg">app-architecture.svg</a> · <a href="docs/media/app-how-it-works.svg">app-how-it-works.svg</a> · <a href="docs/media/app-technical.svg">app-technical.svg</a> · regenerate with <code>python3 docs/media/app_architecture.py</code>, <code>app_how_it_works.py</code>, <code>app_technical.py</code> and then <code>render_png.py</code></sub>
-
-The code follows the same split:
-
-```
-lib/
-├─ app/
-│  ├─ features/<feature>/{cubit, models, repo, view}   auth · jobs · companies · alerts · dashboard · pipeline · inbox · my · cv · profile
-│  └─ global/widgets                                   shared widgets (TryAgain, Pill, Section, SignInPrompt …)
-└─ core/
-   ├─ api/            Dio ApiClient · endpoints · interceptors (auth header, refresh-token rotation, errors) · Executer
-   ├─ base_states/    FeatureState · Status · PaginatedState
-   ├─ database/       secure token storage
-   ├─ routes/         AppRouter           ├─ styles/   theme, HeroBanner, ThemeController
-   └─ utils/          get_it dependency registration
-```
-
-Every screen has a **loading / loaded / failed** state with a *Try again* action, and server errors are mapped to friendly messages (`CustomDioException`).
-
-## 🧰 Technology
-
-| Layer | Technologies |
-|---|---|
-| **UI** | Flutter (Material 3) · custom flat warm theme · serif headings · light and dark |
-| **State** | flutter_bloc (Cubit) · equatable · a `FeatureState` with loading, loaded and failed per screen |
-| **Networking** | Dio with interceptors: bearer token, **automatic refresh-token rotation**, error mapping |
-| **Dependency injection** | get_it, no code generation |
-| **Secure storage** | flutter_secure_storage (iOS Keychain · Android Keystore): tokens never sit in plain preferences |
-| **Charts** | fl_chart for the Market dashboard |
-| **Auth** | Backend sessions over Firebase Authentication · google_sign_in |
-| **Links and files** | url_launcher · file_picker · path_provider · share_plus |
-| **Logging** | talker: readable network logs |
-| **Quality** | flutter_lints · `flutter analyze` · unit tests · GitHub Actions CI |
-| **Backend behind it** | Python · FastAPI · PostgreSQL 16 + pgvector · Playwright crawler · Gmail API · Docker, deployed as a [live web demo](https://ai-career-tracker-gmwn.onrender.com) on Render with Neon Postgres, see the [web repo](https://github.com/emelian-chkaira/ai-career-tracker) |
-
-## 🏅 Highlights
-
-- 🎨 A coherent design system shared with the web: flat surfaces, thin lines, teal and amber accents, serif headings.
-- 🔐 Token refresh with rotation happens transparently in the Dio interceptor; sign-out revokes the session; the Google button only appears when the server has Google configured.
-- 🧱 Clean boundaries: views never touch Dio, cubits never build requests, repos return models.
-- 🔁 Web and mobile stay in sync: same four areas (Jobs, Market, My search, Me) and the same wording.
-
-## ⚡ Run it
-
-```bash
-flutter pub get
 flutter run --dart-define=API_URL=http://localhost:8787
 ```
 
 | Target | `API_URL` |
 |---|---|
-| iOS Simulator | `http://localhost:8787` |
+| iOS Simulator | `http://localhost:8787` (the default) |
 | Android emulator | `http://10.0.2.2:8787` |
-| Real phone | your computer's LAN IP, or your deployed `https://…` URL |
+| Real phone | your computer's LAN IP, or a deployed `https://…` URL |
 
-The API comes from the [web repo](https://github.com/emelian-chkaira/ai-career-tracker). Its one-click installer (`./setup.sh`) starts everything and loads ready-made data, so the app has jobs to show the first time you open it.
+### Build-time configuration
+
+Read in [`lib/core/config/app_config.dart`](lib/core/config/app_config.dart). There is no `.env` file.
+
+| Define | Default | Purpose |
+|---|---|---|
+| `API_URL` | `http://localhost:8787` | Server base URL; `/api/v1` is added by the app |
+| `GOOGLE_IOS_CLIENT_ID` | empty | iOS OAuth client ID for Google sign-in |
+| `API_LOGS` | `true` | Log failed requests |
 
 <details>
-<summary><b>Sign in with Google (optional)</b></summary>
+<summary><strong>🔑 Sign in with Google (optional)</strong></summary>
 
-1. Set up Firebase and the OAuth clients as described in the backend repo's [`docs/FIREBASE.md`](https://github.com/emelian-chkaira/ai-career-tracker/blob/main/docs/FIREBASE.md).
+The button appears only when the server reports a Google web client ID (`GET /auth/config`).
+
+1. Set up Firebase and the OAuth clients as described in [`docs/FIREBASE.md`](https://github.com/emelian-chkaira/ai-career-tracker/blob/main/docs/FIREBASE.md) in the server repository.
 2. iOS: add the reversed client ID as a URL scheme in `ios/Runner/Info.plist` and build with `--dart-define=GOOGLE_IOS_CLIENT_ID=<iOS client ID>`.
 3. Android: create an Android OAuth client with package `nl.careertracker.career_tracker` and your signing key's SHA-1.
 
-The button appears automatically once the server reports a Google client ID.
-</details>
-
-<details>
-<summary><b>Quality and status</b></summary>
-
-```bash
-flutter analyze
-flutter test
-```
-
-CI (`.github/workflows/ci.yml`) runs `flutter pub get` and `flutter analyze` on every push.
-
-The iOS app has been run and checked on the iOS Simulator. Not yet verified: Android builds, the Google button against a live Google client, and the CV import / export screens on a physical device.
 </details>
 
 ---
 
-<p align="center"><sub>👤 Built by Emelian Chkaira: <a href="https://emelianchkaira.netlify.app">portfolio website</a></sub></p>
+## 2.1. Bootstrapping
 
-<p align="center"><sub>🖥️ Web app and backend: <a href="https://github.com/emelian-chkaira/ai-career-tracker">ai-career-tracker</a> · 📐 <a href="https://github.com/emelian-chkaira/ai-career-tracker/blob/main/PLAN.md">Design notes</a></sub></p>
+Start-up is short enough to live in [`lib/main.dart`](lib/main.dart):
+
+```dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  Dependencies.register();              // 1. get_it registrations
+  await ThemeController.instance.load(); // 2. saved theme, so the first frame is right
+  runApp(const MyApp());                // 3. MyApp starts AppWrapperCubit.appStarted()
+}
+```
+
+`AppWrapper` shows a spinner while the session is restored, then the tabbed home as a guest or a signed-in user.
+
+---
+
+## 3. Architecture
+
+Feature-first folders, with the same layers inside each feature. Dependencies point one way: view → cubit → repo → API client.
+
+```mermaid
+flowchart TB
+    subgraph feature["One feature"]
+        V["View<br/>widgets"] -->|calls methods| C["Cubit"]
+        C -->|emits state| V
+        C --> R["Repo"]
+        R --> M["Models<br/>fromJson"]
+    end
+    subgraph core["core/"]
+        E["Executer"] --> A["ApiClient (Dio)"]
+        A --> I["Interceptors<br/>request · refresh · error"]
+        S["SecureStorage"]
+    end
+    R --> E
+    I --> S
+    C -.session.-> S
+    I --> API(["REST API"])
+```
+
+| Layer | Responsibility | Rule |
+|---|---|---|
+| **View** | Draws state, forwards user actions | No Dio, no JSON parsing; it goes through a cubit (one exception: *Resend email* calls the auth repo) |
+| **Cubit** | Holds screen state, decides what happens | Server failures arrive as `CustomDioException` |
+| **Repo** | One method per server call | Wrapped in `Executer`, returns models or plain values |
+| **Core** | HTTP, errors, storage, routing, theme | Knows nothing about screens, except the router and DI registration |
+
+<details>
+<summary><strong>🏗 Project Structure</strong></summary>
+
+```
+lib/
+├── app/
+│   ├── features/
+│   │   ├── auth/
+│   │   │   ├── app_wrapper_cubit/   # who is signed in (one for the whole app)
+│   │   │   ├── cubit/               # sign-in forms, password and e-mail flows
+│   │   │   ├── models/
+│   │   │   ├── repo/
+│   │   │   └── view/
+│   │   ├── jobs/                    # cubit · models · repo · view
+│   │   ├── companies/               # cubit · repo · view (uses the jobs models)
+│   │   ├── dashboard/               # cubit · models · repo · view
+│   │   ├── pipeline/                # cubit · repo · view
+│   │   ├── inbox/                   # cubit · models · repo · view
+│   │   ├── alerts/                  # cubit · models · repo · view
+│   │   ├── cv/                      # cubit · repo · view
+│   │   ├── profile/                 # cubit · view (uses the auth repo)
+│   │   └── my/                      # view: Pipeline and Inbox tabs
+│   └── global/widgets/              # StatusView, TryAgain, Loading, EmptyView, SignInPrompt, Pill, Section
+├── core/
+│   ├── api/
+│   │   ├── api_client.dart
+│   │   ├── endpoints.dart
+│   │   ├── errors/                  # CustomDioException, Executer
+│   │   └── interceptors/            # request, refresh, error
+│   ├── base_states/                 # Status, FeatureState, PaginatedState
+│   ├── config/                      # --dart-define values
+│   ├── database/secure/             # SecureStorage
+│   ├── logging/                     # Talker instance
+│   ├── routes/                      # AppRouter
+│   ├── styles/                      # theme and ThemeController
+│   └── utils/                       # get_it registration, formatting
+├── app_wrapper.dart                 # splash, bottom navigation, lazy tabs
+└── main.dart
+```
+
+</details>
+
+---
+
+## 4. Core Features
+
+### 4.1. State Management
+
+Every screen state extends one base class in [`base_states.dart`](lib/core/base_states/base_states.dart):
+
+```dart
+enum Status { initial, loading, loaded, failed }
+
+abstract class FeatureState extends Equatable {
+  final Status status;
+  final CustomDioException? error;
+}
+```
+
+`PaginatedState<T>` adds `items`, `total` and `hasReachedMax`. `StatusView` turns any of them into a spinner, a *Try again* panel or the content.
+
+<details>
+<summary><strong>🔧 A basic cubit</strong></summary>
+
+```dart
+class DashboardCubit extends Cubit<DashboardState> {
+  DashboardCubit({required this.repo}) : super(const DashboardState());
+  final DashboardRepo repo;
+
+  Future<void> load({int? days}) async {
+    final d = days ?? state.days;
+    emit(DashboardState(status: Status.loading, days: d, data: state.data));
+    try {
+      emit(DashboardState(status: Status.loaded, days: d, data: await repo.overview(days: d)));
+    } on CustomDioException catch (e) {
+      emit(DashboardState(status: Status.failed, error: e, days: d));
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>📊 Patterns used in the lists</strong></summary>
+
+**Stale responses are dropped.** `JobsCubit` and `CompaniesCubit` number each new search, so a slow old answer cannot replace a newer one:
+
+```dart
+final t = ++_token;
+final r = await repo.search(f);
+if (t != _token) return;
+```
+
+**Infinite scroll.** The list asks for the next page near the bottom. A failed page keeps what is already shown, and scrolling again retries.
+
+**Independent search state.** Jobs and Internships each get their own `JobsCubit`, created with a different `JobFilters`.
+
+**One filter object.** `JobFilters` builds the search query and is also what a saved search stores.
+
+**Optimistic update.** Accepting or dismissing an inbox event removes the card at once and reloads if the server refuses.
+
+</details>
+
+### 4.2. Session and Authentication
+
+`AppWrapperCubit` is the single source of truth for who is signed in: `unknown`, `guest` or `authenticated`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> unknown
+    unknown --> guest: no stored session, or /auth/me fails
+    unknown --> authenticated: /auth/me succeeds
+    guest --> authenticated: sign in, register, Google
+    authenticated --> guest: sign out, or refresh fails
+```
+
+- **Guests can browse.** Screens that need an account show `SignInPrompt` instead.
+- **Offline start keeps the tokens.** If the server cannot be reached, the app opens as a guest and tries again at the next start.
+- **Google:** the native account picker returns an ID token, which the app posts to `/auth/google`.
+- **Password reset and e-mail check:** the e-mail links open the web app, so on mobile you paste the link or its code.
+
+### 4.3. API Client and Interceptors
+
+`ApiClient` is a singleton around Dio (20 s connect timeout, 60 s receive timeout). Paths are listed in `endpoints.dart` (the inbox repo still writes its `/mail` paths inline), and a call can opt out of the token with `withToken: false`.
+
+| Interceptor | Job |
+|---|---|
+| `RequestInterceptor` | Adds `Authorization: Bearer …` |
+| `RefreshInterceptor` | On 401, rotates the refresh token and replays the request once |
+| `ErrorInterceptor` | Converts any `DioException` into `CustomDioException` |
+
+Several requests can hit 401 at the same moment. They share one refresh call, so the rotating token is used only once:
+
+```mermaid
+sequenceDiagram
+    participant A as Request A
+    participant B as Request B
+    participant F as RefreshInterceptor
+    participant S as Server
+    A->>S: GET (expired token)
+    B->>S: GET (expired token)
+    S-->>A: 401
+    S-->>B: 401
+    A->>F: onError
+    B->>F: onError
+    F->>S: POST /auth/refresh (once)
+    S-->>F: new access and refresh tokens
+    F->>S: replay A and B
+```
+
+```dart
+final ok = await (_inFlight ??= _refresh().whenComplete(() => _inFlight = null));
+```
+
+If the refresh fails, the tokens are cleared and `onSessionExpired` returns the app to guest mode.
+
+### 4.4. Error Handling and the Executer Pattern
+
+Repos wrap every call, so a cubit has exactly one thing to catch:
+
+```dart
+Future<JobModel> detail(int id) => Executer.execute(
+    () async => JobModel.fromJson(await _api.request(Endpoints.job(id))),
+    name: 'jobDetail');
+```
+
+`Executer` passes `CustomDioException` through, converts other Dio errors, and turns anything unexpected (a parsing bug, for example) into `ErrorType.unknown` after logging the stack trace.
+
+<details>
+<summary><strong>🧯 Status to error type</strong></summary>
+
+| Cause | `ErrorType` |
+|---|---|
+| Timeout or no connection | `noInternet` |
+| 400 | `badRequest` |
+| 401 | `unauthorized` |
+| 403 | `forbidden` |
+| 404 | `notFound` |
+| 409 | `conflict` |
+| 422 | `validation` |
+| 429 | `tooManyRequests` |
+| 500 and above | `server` |
+| Anything else | `unknown` |
+
+The message shown to the user is the server's `detail` when there is one, otherwise a short default.
+
+</details>
+
+### 4.5. Dependency Injection
+
+All registrations are in [`dependencies.dart`](lib/core/utils/dependencies.dart):
+
+| What | Registration | Why |
+|---|---|---|
+| `SecureStorage`, repos | lazy singleton | Stateless services |
+| `AppWrapperCubit` | lazy singleton | One session for the app |
+| Other cubits | factory | Fresh state for each screen |
+| `JobsCubit` | factory with parameter | Takes its starting filters |
+
+```dart
+BlocProvider(create: (_) => getIt<JobsCubit>(param1: const JobFilters(kind: 'internship')), ...)
+```
+
+`ApiClient` is a Dart factory singleton and is not registered in get_it.
+
+### 4.6. Navigation and App Shell
+
+- Four tabs: **Jobs**, **Market**, **My search**, **Me**.
+- A tab is built the first time you open it and then kept alive in an `IndexedStack`.
+- `HomeShell` is keyed by the user ID, so signing in or out rebuilds every tab with clean state.
+- Named routes live in `AppRouter`, which also creates each screen's cubit:
+
+```dart
+Navigator.of(context).pushNamed(AppRouter.jobDetail, arguments: job.id);
+```
+
+Routes: `/login`, `/register`, `/forgot`, `/reset`, `/verify`, `/job`, `/cv`, `/pipeline`, `/companies`. Alerts is opened from the bell with a direct `MaterialPageRoute`.
+
+### 4.7. Storage, Theme and Shared Widgets
+
+- **Tokens** are kept with `flutter_secure_storage` (iOS Keychain, Android Keystore). The app has no local database and no offline cache.
+- **Theme:** `ThemeController` is a `ValueNotifier<ThemeMode>` that cycles system → light → dark and saves the choice.
+- **Look:** Material 3 with a flat warm palette, a teal accent, serif headings and thin borders, defined in `style.dart`.
+- **Shared widgets:** loading, empty, retry and sign-in states are written once in `app/global/widgets`.
+
+### 4.8. Long-Running and File Flows
+
+<details>
+<summary><strong>📬 Gmail connect and sync</strong></summary>
+
+1. The app asks the server for a Google consent URL and opens it in the external browser (`url_launcher`). The app never sees a Google password.
+2. After allowing access, you return and pull to refresh.
+3. **Sync now** starts a server task. `InboxCubit` polls it every 2 seconds and shows its progress until it is `done` or `failed`.
+
+</details>
+
+<details>
+<summary><strong>📄 CV tools</strong></summary>
+
+1. `file_picker` reads a PDF, DOCX, TXT, TEX or MD file, and the bytes are uploaded as a stream.
+2. The extracted CV lives only in `CvCubit`; it is not saved on the device.
+3. From a job, the app can tailor the CV, draft a cover letter or ask for an AI rewrite, which needs consent. Suggested changes are shown before you apply them.
+4. The PDF returns as base64, is written to a temporary folder (`path_provider`) and shared with `share_plus`. A public LaTeX service is used only after you tick the consent box.
+
+</details>
+
+### 4.9. Logging
+
+One `Talker` instance in `core/logging`. `Executer` logs failed and unexpected operations, and `ApiClient` logs method, path and status for failed requests.
+
+---
+
+## 5. Development Tools
+
+```bash
+flutter analyze
+```
+
+```bash
+flutter test
+```
+
+```bash
+flutter build apk --dart-define=API_URL=https://your-api.example.com
+```
+
+```bash
+flutter build ios --dart-define=API_URL=https://your-api.example.com
+```
+
+- **Lints:** `flutter_lints` (`analysis_options.yaml`).
+- **Tests:** [`test/job_model_test.dart`](test/job_model_test.dart) covers the filter-to-query mapping and the job and search-result parsing.
+- **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `flutter pub get` and `flutter analyze` on every push and pull request, with Flutter pinned to 3.47.2.
+- **Platforms:** iOS 15.0 or newer, and Android with Flutter's default minimum SDK.
+
+---
+
+## 6. Best Practices
+
+<details>
+<summary><strong>➕ Adding a feature</strong></summary>
+
+1. Create `lib/app/features/<name>/` with `models`, `repo`, `cubit` and `view`.
+2. Add the paths to `endpoints.dart`.
+3. Write the repo methods, each wrapped in `Executer.execute`.
+4. Make the state extend `FeatureState` (or use `PaginatedState<T>`) and list new fields in `props`.
+5. Register the repo and cubit in `dependencies.dart`.
+6. Render with `StatusView`, and add a route in `AppRouter` if it is a full screen.
+
+</details>
+
+- **State:** emit new immutable states; catch `CustomDioException`, not `Exception`.
+- **Errors:** screens that load data show a *Try again* action, usually through `StatusView`.
+- **Security:** tokens only in secure storage, and nothing secret in the source or in `--dart-define` values, which can be read from a built app.
+- **Code organisation:** a feature may use another feature's models or repo; shared UI goes to `app/global`.
+
+---
+
+## 7. Known Limits
+
+- **Verified on the iOS Simulator only.** Android builds, Google sign-in against a live client, and CV import and export on a physical device are not verified.
+- **Plain HTTP is allowed** on Android and iOS to make local development easy. Restrict this before a store release.
+- **Android release builds use the debug signing key.** Add your own signing config before publishing.
+- **Tests are small:** model and filter unit tests only, with no cubit or widget tests, and CI does not run them yet.
+- **No offline mode and no push notifications.** Alerts are read inside the app.
+- **Choosing the AI model** that reads your mail is done in the web app.
+
+---
+
+## 8. Contributing
+
+- Follow the layer rules in [Architecture](#3-architecture).
+- Keep `flutter analyze` and `flutter test` clean before opening a pull request.
+- One change per pull request, with a short note on how you checked it.
+
+---
+
+<p align="center"><sub>👤 Built by Emelian Chkaira: <a href="https://emelianchkaira.netlify.app">portfolio website</a></sub></p>
