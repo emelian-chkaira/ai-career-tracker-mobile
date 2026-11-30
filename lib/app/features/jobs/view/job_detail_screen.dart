@@ -73,7 +73,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
                           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(j.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, height: 1.2)),
                             const SizedBox(height: 4),
-                            Text('${j.company.name} · ${(j.location ?? 'Netherlands').split(';').first.trim()} · ${ago(j.date)}', style: TextStyle(color: muted)),
+                            Text('${j.company.name} · ${(j.location ?? 'Netherlands').split(';').first.trim()} · ${posted(j.postedAt)}', style: TextStyle(color: muted)),
                           ])),
                         ]),
                         const SizedBox(height: 12),

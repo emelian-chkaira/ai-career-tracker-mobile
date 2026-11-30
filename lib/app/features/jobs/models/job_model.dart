@@ -31,7 +31,6 @@ class JobModel extends Equatable {
         remote: j['remote'] ?? false, skills: ((j['skills'] as List?) ?? []).map((e) => e.toString()).toList(), fit: j['fit'], salary: j['salary'] == null ? null : Map<String, dynamic>.from(j['salary']),
       );
 
-  String? get date => postedAt ?? firstSeen;
   @override
   List<Object?> get props => [id, stage, description];
 }

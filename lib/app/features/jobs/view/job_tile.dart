@@ -59,7 +59,7 @@ class JobTile extends StatelessWidget {
                   if (job.snippet != null && stripMarks(job.snippet).trim().isNotEmpty) Padding(padding: const EdgeInsets.only(top: 5), child: Text(stripMarks(job.snippet), maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodySmall?.copyWith(color: muted))),
                   const SizedBox(height: 8),
                   Wrap(spacing: 6, runSpacing: 5, children: [
-                    if (_isNew(job.date)) const Pill('New', color: Colors.green),
+                    if (_isNew(job.postedAt)) const Pill('New', color: Colors.green),
                     Pill(label(job.jobType)),
                     if (job.company.sponsor) const Pill('NL IND sponsor', color: Color(0xFF0E8A5F)),
                     if (job.stage != null) Pill(label(job.stage!), color: Colors.orange),
@@ -69,7 +69,7 @@ class JobTile extends StatelessWidget {
                 ]),
               ),
               const SizedBox(width: 8),
-              Text(ago(job.date), style: t.labelSmall?.copyWith(color: muted)),
+              Text(posted(job.postedAt), style: t.labelSmall?.copyWith(color: muted)),
             ]),
           ),
         ),

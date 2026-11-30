@@ -1,5 +1,8 @@
 String label(String s) => s.isEmpty ? s : s.replaceAll('_', ' ').replaceRange(0, 1, s[0].toUpperCase());
 
+/// When the employer says it posted the job. The day we found it is not that date.
+String posted(String? iso) => ago(iso).isEmpty ? 'Unknown date' : ago(iso);
+
 String ago(String? iso) {
   if (iso == null) return '';
   final d = DateTime.tryParse(iso);
